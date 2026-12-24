@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>PennyPlan | Budget tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M20 8H5a2 2 0 0 1 0-4h13v4M4 6v12a2 2 0 0 0 2 2h14V8M20 12h-5a2 2 0 0 0 0 4h5"/><path d="M15 14h.01"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="income" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="pie" viewBox="0 0 24 24"><path d="M11 3a9 9 0 1 0 10 10H11z"/><path d="M14 3v7h7a9 9 0 0 0-7-7z"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m4 20 4-1 12-12-3-3L5 16zM14 7l3 3"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6m4-6v6"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark"><svg><use href="#wallet"/></svg></span><span>PennyPlan<span class="brand-dot">.</span></span></div>
+      <div class="side-caption">WORKSPACE</div>
+      <div class="nav-active"><svg><use href="#grid"/></svg> Overview</div>
+      <div class="side-bottom">
+        <div class="side-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="art-coin">✦</span></div>
+        <div class="side-title">Plan with purpose</div>
+        <p>Give every bit of your money a place to go.</p>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="breadcrumb"><svg><use href="#grid"/></svg> Workspace <span>/</span> <strong>Overview</strong></div><label class="currency-label">Currency <select id="currency" aria-label="Currency"><option value="MMK">MMK</option><option value="USD">USD</option><option value="THB">THB</option><option value="EUR">EUR</option><option value="SGD">SGD</option></select></label></header>
+      <div class="content">
+        <section class="intro"><div><div class="eyebrow"><span class="eyebrow-line"></span> MONEY PLANNER</div><h1>Budget overview</h1><p>Plan your income and see where your money goes.</p></div><button class="secondary demo" id="demo"><svg><use href="#spark"/></svg> Load example</button></section>
+        <section class="period-bar" aria-label="Budget period"><div class="period-left"><svg><use href="#calendar"/></svg><strong id="period-label"></strong><div class="arrows"><button id="prev" aria-label="Previous period"><svg><use href="#left"/></svg></button><button id="next" aria-label="Next period"><svg><use href="#right"/></svg></button></div></div><div class="segmented" aria-label="Period type"><button id="weekly">Weekly</button><button id="monthly">Monthly</button></div></section>
+        <section class="metrics" aria-label="Budget summary">
+          <article class="metric income"><div class="metric-top"><span>Income</span><span class="metric-icon"><svg><use href="#income"/></svg></span></div><div class="metric-value" id="income-value">0</div><button id="edit-income" class="text-button"><svg><use href="#edit"/></svg> Edit income</button></article>
+          <article class="metric allocated"><div class="metric-top"><span>Allocated</span><span class="metric-icon"><svg><use href="#pie"/></svg></span></div><div class="metric-value" id="allocated-value">0</div><div class="metric-note" id="category-count">0 categories</div></article>
+          <article class="metric remaining" id="remaining-card"><div class="metric-top"><span id="remaining-title">Remaining</span><span class="metric-icon"><svg><use href="#wallet"/></svg></span></div><div class="metric-value" id="remaining-value">0</div><div class="metric-note" id="remaining-note">Available to plan</div></article>
+        </section>
+        <div id="alert" class="alert" role="status" hidden></div>
+        <section class="panels">
+          <article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow small">DISTRIBUTION</div><h2>Money breakdown</h2></div><span class="heading-icon"><svg><use href="#pie"/></svg></span></div><div class="chart-wrap"><div id="donut" class="donut" role="img" aria-label="No allocations yet"><div class="donut-center"><span>Allocated</span><strong id="donut-total">0</strong></div></div></div><p class="chart-caption">Share of your allocated money</p><div id="legend" class="legend"></div></article>
+          <article class="panel category-panel"><div class="panel-heading"><div><div class="eyebrow small">YOUR PLAN</div><h2>Categories</h2></div><button class="primary" id="add-category"><svg><use href="#plus"/></svg> Add category</button></div><div id="category-list"></div><div id="empty" class="empty"><div class="empty-icon"><svg><use href="#wallet"/></svg></div><strong>No categories yet</strong><p>Add a category to start planning your budget.</p><button class="secondary" id="empty-add"><svg><use href="#plus"/></svg> Add category</button></div></article>
+        </section>
+        <footer>Saved locally in this browser <span>·</span> PennyPlan</footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="editor"><form id="editor-form"><div class="dialog-heading"><h2 id="dialog-title">Add category</h2><button type="button" class="close" id="close" aria-label="Close">×</button></div><div id="income-fields" hidden><label>Income amount<input id="income-input" type="number" min="0" step="0.01" required></label></div><div id="category-fields"><label>Choose a preset<select id="preset"><option value="">Custom category</option><option>Rent</option><option>Food</option><option>Transport</option><option>Savings</option><option>Investments</option><option>Utilities</option><option>Education</option><option>Entertainment</option></select></label><label>Category name<input id="name-input" maxlength="40" required placeholder="e.g. Food"></label><label>Amount<input id="amount-input" type="number" min="0" step="0.01" required placeholder="0"></label><label>Category color<input id="color-input" type="color" value="#287c69"></label></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel">Cancel</button><button class="primary" type="submit">Save</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
